@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - GreenLoop</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">🌱 GreenLoop Admin</div>
+      <ul class="nav-menu">
+        <li><a href="#" onclick="loadTab('dashboard')">Dashboard</a></li>
+        <li><a href="#" onclick="loadTab('reports')">Reports</a></li>
+        <li><a href="#" onclick="loadTab('events')">Events</a></li>
+        <li><a href="#" onclick="loadTab('exams')">Exams</a></li>
+        <li><a href="#" onclick="loadTab('users')">Users</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <main class="main-content" style="width: 100%;">
+      <!-- Dashboard Tab -->
+      <section id="dashboard-tab" class="tab-content active">
+        <h2>Admin Dashboard</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Total Users</h3>
+            <p id="totalUsers">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Reports</h3>
+            <p id="totalReports">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Pending Reports</h3>
+            <p id="pendingReports">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Resolved Reports</h3>
+            <p id="resolvedReports">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Tab -->
+      <section id="reports-tab" class="tab-content">
+        <h2>Manage Reports</h2>
+        <div id="reportsList"></div>
+      </section>
+
+      <!-- Events Tab -->
+      <section id="events-tab" class="tab-content">
+        <h2>Add New Event</h2>
+        <form id="eventForm">
+          <input type="text" id="eventTitle" placeholder="Event Title" required>
+          <textarea id="eventDesc" placeholder="Event Description" required></textarea>
+          <input type="datetime-local" id="eventDate" required>
+          <input type="text" id="eventLocation" placeholder="Location" required>
+          <input type="number" id="eventCapacity" placeholder="Capacity" required>
+          <button type="submit" class="btn btn-primary">Create Event</button>
+        </form>
+        <h2>All Events</h2>
+        <div id="eventsList"></div>
+      </section>
+
+      <!-- Exams Tab -->
+      <section id="exams-tab" class="tab-content">
+        <h2>Create Exam</h2>
+        <form id="examForm">
+          <input type="text" id="examTitle" placeholder="Exam Title" required>
+          <textarea id="examDesc" placeholder="Exam Description"></textarea>
+          <input type="number" id="examPass" placeholder="Passing Score (%)" value="60" required>
+          <input type="number" id="examCoins" placeholder="Coins Reward" value="100" required>
+          <button type="submit" class="btn btn-primary">Create Exam</button>
+        </form>
+        <h2>All Exams</h2>
+        <div id="examsList"></div>
+      </section>
+
+      <!-- Users Tab -->
+      <section id="users-tab" class="tab-content">
+        <h2>Manage Users</h2>
+        <div id="usersList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Dashboard - GreenLoop</title>
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="logo">🌱 GreenLoop</div>
+      <ul class="nav-menu">
+        <li><a href="#" onclick="loadTab('dashboard')">Dashboard</a></li>
+        <li><a href="#" onclick="loadTab('reports')">Reports</a></li>
+        <li><a href="#" onclick="loadTab('events')">Events</a></li>
+        <li><a href="#" onclick="loadTab('exams')">Exams</a></li>
+        <li><a href="#" onclick="loadTab('certificates')">Certificates</a></li>
+        <li><a href="#" onclick="logout()">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="profile-card">
+        <h3 id="userName">Loading...</h3>
+        <p>💰 Coins: <span id="userCoins">0</span></p>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <!-- Dashboard Tab -->
+      <section id="dashboard-tab" class="tab-content active">
+        <h2>Welcome to GreenLoop</h2>
+        <div class="stats-grid">
+          <div class="stat-card">
+            <h3>Reports Submitted</h3>
+            <p id="reportCount">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Events Attended</h3>
+            <p id="eventCount">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Certificates Earned</h3>
+            <p id="certCount">0</p>
+          </div>
+          <div class="stat-card">
+            <h3>Total Coins</h3>
+            <p id="coinCount">0</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Reports Tab -->
+      <section id="reports-tab" class="tab-content">
+        <h2>Submit a Report</h2>
+        <form id="reportForm">
+          <input type="text" id="reportTitle" placeholder="Report Title" required>
+          <textarea id="reportDesc" placeholder="Describe the issue..." required></textarea>
+          <input type="text" id="reportLocation" placeholder="Location" required>
+          <select id="reportCategory">
+            <option value="littering">Littering</option>
+            <option value="pollution">Pollution</option>
+            <option value="illegal-dumping">Illegal Dumping</option>
+            <option value="other">Other</option>
+          </select>
+          <input type="file" id="reportImage">
+          <button type="submit" class="btn btn-primary">Submit Report</button>
+        </form>
+        <h2>Your Reports</h2>
+        <div id="reportsList"></div>
+      </section>
+
+      <!-- Events Tab -->
+      <section id="events-tab" class="tab-content">
+        <h2>Upcoming Events</h2>
+        <div id="eventsList" class="event-grid"></div>
+      </section>
+
+      <!-- Exams Tab -->
+      <section id="exams-tab" class="tab-content">
+        <h2>Available Exams</h2>
+        <div id="examsList" class="exam-grid"></div>
+      </section>
+
+      <!-- Certificates Tab -->
+      <section id="certificates-tab" class="tab-content">
+        <h2>Your Certificates</h2>
+        <div id="certificatesList"></div>
+      </section>
+    </main>
+  </div>
+
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
